@@ -11,6 +11,10 @@ spec:
     name: flux-system
   path: ./infrastructure/configs
   prune: true
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: infrastructure
     - name: gateway-api-crds
