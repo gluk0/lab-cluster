@@ -8,4 +8,5 @@ resources:
   - ztunnel.yaml
   - istiod.yaml
   - ilb-gateway.yaml
+  - media-gateway.yaml
   - kiali.yaml
