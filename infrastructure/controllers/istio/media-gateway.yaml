@@ -36,7 +36,7 @@ spec:
       externalTrafficPolicy: Local
       allocateLoadBalancerNodePorts: false
       loadBalancerSourceRanges:
-        - 10.20.0.5/32
+        - 10.20.0.0/24
       ports:
         - name: http2
           port: 80
@@ -53,7 +53,7 @@ spec:
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: media-bastion-only
+  name: media-homelab-only
   namespace: istio-system
 spec:
   selector:
@@ -63,7 +63,7 @@ spec:
   rules:
     - from:
         - source:
-            ipBlocks: ["10.20.0.5/32"]
+            ipBlocks: ["10.20.0.0/24"]
       to:
         - operation:
             ports: ["80"]
