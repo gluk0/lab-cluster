@@ -5,7 +5,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 LAYERS=(
-  clusters/homelab
+  clusters/lab
   infrastructure/networking
   infrastructure
   infrastructure/configs
