@@ -9,3 +9,4 @@ resources:
   - configs.yaml
   - cloudflare-gateway-controller.yaml
   - apps.yaml
+  - media.yaml
