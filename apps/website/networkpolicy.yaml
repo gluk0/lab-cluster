@@ -12,6 +12,13 @@ spec:
   - Ingress
   - Egress
   ingress:
+  # Istio ambient SNATs kubelet probes to this link-local address.
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+    ports:
+    - protocol: TCP
+      port: 8080
   - from:
     - namespaceSelector:
         matchLabels:
