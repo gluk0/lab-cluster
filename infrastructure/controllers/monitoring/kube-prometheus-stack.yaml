@@ -25,17 +25,29 @@ spec:
     remediation:
       retries: 3
   values:
+    defaultRules:
+      create: false
+    kubeEtcd:
+      enabled: false
+    kubeScheduler:
+      enabled: false
+    kubeControllerManager:
+      enabled: false
+    kubeProxy:
+      enabled: false
     prometheus:
       prometheusSpec:
-        retention: 7d
+        retention: 2d
+        scrapeInterval: 2m
+        evaluationInterval: 2m
         storageSpec: {}
         resources:
           requests:
-            cpu: 200m
-            memory: 512Mi
+            cpu: 50m
+            memory: 256Mi
           limits:
-            cpu: 1000m
-            memory: 2Gi
+            cpu: 250m
+            memory: 768Mi
       service:
         type: ClusterIP
     grafana:
@@ -45,18 +57,39 @@ spec:
         type: LoadBalancer
       resources:
         requests:
-          cpu: 100m
-          memory: 128Mi
+          cpu: 25m
+          memory: 64Mi
         limits:
-          cpu: 500m
-          memory: 512Mi
+          cpu: 200m
+          memory: 256Mi
     alertmanager:
-      enabled: true
-      service:
-        type: ClusterIP
+      enabled: false
     kubeStateMetrics:
       enabled: true
     nodeExporter:
       enabled: true
+    prometheus-node-exporter:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi
+    kube-state-metrics:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 100m
+          memory: 128Mi
     prometheusOperator:
       enabled: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 100m
+          memory: 128Mi

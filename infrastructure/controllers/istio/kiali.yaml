@@ -28,6 +28,7 @@ spec:
     auth:
       strategy: anonymous
     deployment:
+      replicas: 0
       accessible_namespaces:
       - "**"
       service_type: LoadBalancer
