@@ -6,3 +6,4 @@ resources:
   - metallb
   - cloudflare-gateway
   - istio-monitoring
+  - kubevirt

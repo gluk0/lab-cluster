@@ -23,3 +23,5 @@ spec:
   path: ./deploy
   prune: true
   timeout: 5m
+  dependsOn:
+    - name: configs

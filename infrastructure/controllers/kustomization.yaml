@@ -7,3 +7,4 @@ resources:
   - istio
   - monitoring
   - local-path-provisioner
+  - kubevirt

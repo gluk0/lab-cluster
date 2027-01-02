@@ -1,0 +1,17 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# KubeVirt + CDI operators (each release manifest brings its own namespace).
+# Their custom resources live in infrastructure/configs/kubevirt.
+resources:
+  - https://github.com/kubevirt/kubevirt/releases/download/v1.10.0/kubevirt-operator.yaml
+  - https://github.com/kubevirt/containerized-data-importer/releases/download/v1.67.0/cdi-operator.yaml
+patches:
+  # Control planes are small; one operator replica is enough for a homelab.
+  - target:
+      kind: Deployment
+      name: virt-operator
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1

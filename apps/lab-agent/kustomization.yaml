@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - ghcr-pull-secret.yaml
+  - litellm-secrets.yaml
   - gitrepository.yaml
