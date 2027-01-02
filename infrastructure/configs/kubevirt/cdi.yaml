@@ -6,6 +6,14 @@ metadata:
 spec:
   imagePullPolicy: IfNotPresent
   config:
+    # The 600M default is OOM-killed converting a multi-GB qcow2.
+    podResourceRequirements:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: "2"
+        memory: 2Gi
     featureGates:
       - HonorWaitForFirstConsumer
   infra:
