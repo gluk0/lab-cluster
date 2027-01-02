@@ -6,7 +6,15 @@ metadata:
   namespace: kubevirt
 spec:
   imagePullPolicy: IfNotPresent
-  configuration: {}
+  # RuntimeDefault seccomp on VM pods, required by "restricted" namespaces.
+  configuration:
+    developerConfiguration:
+      featureGates:
+        - KubevirtSeccompProfile
+    seccompConfiguration:
+      virtualMachineInstanceProfile:
+        customProfile:
+          runtimeDefaultProfile: true
   # VMs only schedule on nodes exposing /dev/kvm (Proxmox CPU type "host").
   infra:
     replicas: 1
